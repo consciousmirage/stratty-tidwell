@@ -224,7 +224,7 @@ footer {
   .digitals li { flex: 0 0 72%; scroll-snap-align: start; }
   .stats { gap: 28px 16px; }
   .stats dd { font-size: 24px; }
-  .contact { font-size: 28px; }
+  .contact { font-size: 7.4vw; overflow-wrap: anywhere; }
 
   .m-grid { display: block; padding-inline: 0; }
   .m-intro { padding-inline: var(--gutter); }
