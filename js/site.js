@@ -48,7 +48,7 @@
       ['Chest', s.chest, 0.27],
       ['Waist', s.waist, 0.4],
       ['Inseam', s.inseam, 0.53],
-      ['Shoe', s.shoe, 1]
+      ['Shoe', s.shoe + ' US', 1]
     ];
     fig.querySelector('.marks').innerHTML = marks.map(function (m) {
       return '<span style="top:' + y(head + m[2] * span) + '">' + m[0] + ' <b>' + m[1] + '</b></span>';
@@ -63,7 +63,8 @@
     }
 
     var rows = [['Height', fmtHeight(s.height_in)], ['Chest', s.chest], ['Waist', s.waist], ['Inseam', s.inseam],
-      ['Weight', s.weight], ['Suit', s.suit], ['Shoe', s.shoe], ['Hair', s.hair], ['Eyes', s.eyes]];
+      ['Weight', s.weight], ['Suit', s.suit], ['Shoe', s.shoe + ' US / ' + s.shoe_eu + ' EU'], ['Hair', s.hair], ['Eyes', s.eyes]];
+    rows = rows.filter(function (r) { return r[1] && r[1] !== 'TBC'; });
     document.getElementById('stats').innerHTML = rows.map(function (r) {
       return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
     }).join('');
