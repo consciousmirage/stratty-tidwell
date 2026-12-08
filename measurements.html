@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Measurements | Stratty Tidwell</title>
+<meta name="description" content="Stratty Tidwell measurements: height, sizes and close ups.">
+<meta name="theme-color" content="#f6f5f0">
+<meta property="og:title" content="Measurements | Stratty Tidwell">
+<meta property="og:description" content="Stratty Tidwell measurements: height, sizes and close ups.">
+<meta property="og:image" content="https://consciousmirage.github.io/stratty-tidwell/images/hero-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Open+Sans:wght@400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html#top">Stratty Tidwell</a>
+  <ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#digitals">Digitals</a></li>
+    <li><a href="measurements.html" aria-current="page">Measurements</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-top"><span>Stratty Tidwell</span><button id="menu-close">Close</button></div>
+  <nav aria-label="Mobile">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#digitals">Digitals</a>
+    <a href="measurements.html">Measurements</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="sheet-foot"><span>Stratty Tidwell</span><span>Model</span></div>
+</div>
+
+<!-- EDIT MEASUREMENTS HERE. height_in is total inches (6'1" = 73). Everything on the page updates from this. -->
+<script type="application/json" id="stats-data">
+{
+  "height_in": 71,
+  "weight": "150 lb",
+  "chest": "TBC",
+  "waist": "TBC",
+  "inseam": "TBC",
+  "suit": "TBC",
+  "shoe": "TBC",
+  "hair": "Blonde",
+  "eyes": "Blue"
+}
+</script>
+
+<main>
+  <div class="m-grid">
+    <div class="m-intro">
+      <span class="m-label">Measurements</span>
+      <h1>Stratty,<br>head to toe.</h1>
+      <p>Height, sizes and close ups for agents and casting, all in one place.</p>
+      <div class="m-height" hidden><b id="big-height"></b><span id="big-height-cm"></span></div>
+    </div>
+
+    <!-- data-head / data-feet: where the top of his head and his feet sit in the photo (fraction of its height) -->
+    <figure class="scale" data-head="0.238" data-feet="0.87">
+      <div class="ruler" aria-hidden="true"></div>
+      <div class="plate"><img src="images/scale-sm.jpg" srcset="images/scale-sm.jpg 900w, images/scale.jpg 1800w" sizes="(max-width: 640px) 70vw, 34vw" data-full="images/scale.jpg" alt="Stratty Tidwell standing full length in front of the Tetons" loading="lazy" decoding="async"></div>
+      <div class="marks"></div>
+      <div class="topline" aria-hidden="true"></div>
+    </figure>
+
+    <ul class="cards">
+      <li><img src="images/close-1-sm.jpg" data-full="images/close-1.jpg" alt="01 Front close up" loading="lazy" decoding="async"><span>01 Front</span></li>
+      <li><img src="images/close-2-sm.jpg" data-full="images/close-2.jpg" alt="02 Profile close up" loading="lazy" decoding="async"><span>02 Profile</span></li>
+      <li><img src="images/close-3-sm.jpg" data-full="images/close-3.jpg" alt="03 Three quarter close up" loading="lazy" decoding="async"><span>03 Three quarter</span></li>
+    </ul>
+  </div>
+
+  <div class="head"><span>Sizes</span><span>US</span></div>
+  <dl class="stats" id="stats"></dl>
+
+  <div class="back"><a href="index.html">&larr; Back to portfolio</a></div>
+</main>
+
+<footer>
+  <span>Stratty Tidwell</span>
+  <span>&copy; 2026</span>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-bar"><span id="lb-count">1 / 1</span><button id="lb-close">Close</button></div>
+  <div class="lb-stage">
+    <img id="lb-img" alt="">
+    <button class="lb-prev" id="lb-prev" aria-label="Previous photo"></button>
+    <button class="lb-next" id="lb-next" aria-label="Next photo"></button>
+  </div>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
