@@ -232,8 +232,8 @@ footer {
   .m-intro p { font-size: 16px; }
   .m-height { margin-top: 28px; }
   .m-height b { font-size: 30vw; }
-  .scale { margin-top: 40px; padding-right: var(--gutter); grid-template-columns: 44px minmax(0, 1fr) 84px; }
-  .topline { right: calc(84px + var(--gutter)); }
+  .scale { margin-top: 40px; padding-right: var(--gutter); grid-template-columns: 36px minmax(0, 1fr) 96px; padding-right: 8px; }
+  .topline { right: 104px; }
   .marks { font-size: 11px; letter-spacing: 0.04em; }
   .marks span { gap: 6px; padding-left: 6px; }
   .marks span::before { width: 10px; }
