@@ -13,65 +13,8 @@
     sheet.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   }
 
-  // Measurements page: one data block drives the ruler, the labels, the big number and the table
-  var data = document.getElementById('stats-data');
-  if (data) drawMeasurements(JSON.parse(data.textContent));
-
-  function fmtHeight(inches) {
-    if (!inches) return 'TBC';
-    return Math.floor(inches / 12) + '′' + (inches % 12) + '″';
-  }
-
-  function drawMeasurements(s) {
-    var fig = document.querySelector('.scale');
-    var head = parseFloat(fig.dataset.head), feet = parseFloat(fig.dataset.feet);
-    var span = feet - head;
-    var H = s.height_in || 72; // tick spacing until the real height is in
-    function y(frac) { return (frac * 100).toFixed(3) + '%'; }
-
-    // ruler ticks: every 3 inches, label each foot
-    var ruler = fig.querySelector('.ruler'), html = '';
-    for (var i = 0; i <= H; i += 3) {
-      var pos = feet - (i / H) * span;
-      var cls = i % 12 === 0 ? 'ft' : (i % 6 === 0 ? 'half' : '');
-      html += '<i class="' + cls + '" style="top:' + y(pos) + ';width:' + (cls ? '' : '6px') + '"></i>';
-      if (i % 12 === 0 && (s.height_in || i === 0)) html += '<em style="top:' + y(pos) + '">' + (i / 12) + '′</em>';
-    }
-    ruler.innerHTML = html;
-    ruler.style.setProperty('--top', y(head));
-    ruler.style.setProperty('--base', y(feet));
-    fig.querySelector('.topline').style.top = y(head);
-
-    // side labels at rough body landmarks (fraction of stature from the top)
-    var marks = [
-      ['Height', fmtHeight(s.height_in), 0],
-      ['Chest', s.chest, 0.27],
-      ['Waist', s.waist, 0.4],
-      ['Inseam', s.inseam, 0.53],
-      ['Shoe', s.shoe + ' US', 1]
-    ];
-    fig.querySelector('.marks').innerHTML = marks.map(function (m) {
-      return '<span style="top:' + y(head + m[2] * span) + '">' + m[0] + ' <b>' + m[1] + '</b></span>';
-    }).join('');
-
-    // the giant number only shows once the real height is in
-    var big = document.querySelector('.m-height');
-    big.hidden = !s.height_in;
-    if (s.height_in) {
-      document.getElementById('big-height').textContent = fmtHeight(s.height_in);
-      document.getElementById('big-height-cm').textContent = 'Height, ' + Math.round(s.height_in * 2.54) + ' cm';
-    }
-
-    var rows = [['Height', fmtHeight(s.height_in)], ['Chest', s.chest], ['Waist', s.waist], ['Inseam', s.inseam],
-      ['Weight', s.weight], ['Suit', s.suit], ['Shoe', s.shoe + ' US / ' + s.shoe_eu + ' EU'], ['Hair', s.hair], ['Eyes', s.eyes]];
-    rows = rows.filter(function (r) { return r[1] && r[1] !== 'TBC'; });
-    document.getElementById('stats').innerHTML = rows.map(function (r) {
-      return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
-    }).join('');
-  }
-
   // Lightbox: tap any photo, swipe or tap sides to move through
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.plate img, .cards img'));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.plate img'));
   var lb = document.getElementById('lightbox');
   if (!lb || !imgs.length) return;
   var lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count');
